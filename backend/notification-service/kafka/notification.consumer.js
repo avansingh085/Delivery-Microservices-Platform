@@ -1,6 +1,6 @@
 import { consumer } from "../config/kafka.js";
 import { sendMail } from "../services/sendMail.js";
-import { getEmailTemplate } from "../utils/emailTemplates.js";
+import { getEmailTemplate } from "../services/emailTemplate.js";
 
 export const consumeNotificationEvents = async () => {
   await consumer.subscribe({ topic: "notification-topic", fromBeginning: false });
