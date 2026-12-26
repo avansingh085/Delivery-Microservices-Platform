@@ -27,18 +27,15 @@ services:
 
   #  API Gateway
   api-gateway:
-    build: ./backend/api-gateway
-    container_name: api-gateway
-    env_file:
-      - ./backend/api-gateway/.env
-    ports:
-      - "5000:5000"
-    depends_on:
-      - kafka
-      - user-service
-    restart: always
-    networks:
-      - app-network
+  build: ./backend/api-gateway
+  container_name: api-gateway
+  env_file:
+    - ./backend/api-gateway/.env
+  ports:
+    - "5000:8000"
+  restart: always
+  networks:
+    - app-network
 
   #  User Service
   user-service:

@@ -7,32 +7,32 @@ const app = express();
 app.use(cookieParser());
 
 app.use(cors({
-  origin: 'http://localhost:5173', 
+  origin: process.env.FRONTEND_URL || 'http://localhost:5173',
   credentials: true
 }));
 
 app.use('/api/users', createProxyMiddleware({
-  target: 'http://localhost:5000',
+  target: 'http://user-service:5000',
   changeOrigin: true
 }));
 
 app.use('/api/orders', createProxyMiddleware({
-  target: 'http://localhost:5003',
+  target: 'http://order-service:5003',
   changeOrigin: true
 }));
 
 app.use('/api/carts', createProxyMiddleware({
-  target: 'http://localhost:5006',
+  target: 'http://cart-service:5006',
   changeOrigin: true
 }));
 
 app.use('/api/items', createProxyMiddleware({
-  target: 'http://localhost:5002',
+  target: 'http://item-service:5002',
   changeOrigin: true
 }));
 
 app.use('/api/payments', createProxyMiddleware({
-  target: 'http://localhost:5007',
+  target: 'http://payment-service:5007',
   changeOrigin: true
 }));
 
