@@ -5,7 +5,7 @@ import { sendEvent } from "./order.producer.js";
 export const consumeOrderEvents = async () => {
 
   await consumer.subscribe({
-    topic: "order-topic",
+    topic: "-topic",
     fromBeginning: false,
   });
 
