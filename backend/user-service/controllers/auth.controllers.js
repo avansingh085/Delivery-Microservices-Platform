@@ -4,7 +4,7 @@ import jwt from "jsonwebtoken";
 
 import { generateAccessToken, generateRefreshToken } from "../utils/jwt.js";
 import { accessCookieOptions, refreshCookieOptions } from "../config/cookie.js";
-// import sendMail from "../utils/sendMail.js";
+import sendMail from "../services/sendMail.js";
 import generateOTP from "../utils/generateOtp.js";
 
 import asyncHandler from "../utils/asyncHandler.js";
@@ -97,7 +97,7 @@ export const sendOtp = asyncHandler(async (req, res) => {
   const newOtp = generateOTP();
   await Otp.create({ email, otp: newOtp });
 
-  //await sendMail(email, "Delivery OTP", `Your delivery OTP is ${newOtp}`);
+  await sendMail(email, "Delivery OTP", `Your delivery OTP is ${newOtp}`);
 
   sendSuccess(res, { otp: newOtp, message: "OTP sent successfully" }, HttpStatus.SUCCESS);
 });
