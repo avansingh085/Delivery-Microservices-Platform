@@ -5,5 +5,6 @@ export const {
     MONGO_URI,
     JWT_ACCESS_SECRET,
     REDIS_PASS,
-    REDIS_ENDPOINT
+    REDIS_ENDPOINT,
+    FRONTEND_URL
 } = process.env;

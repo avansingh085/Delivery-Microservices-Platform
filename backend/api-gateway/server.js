@@ -26,27 +26,32 @@ app.use(cors({
 
 app.use('/api/users', createProxyMiddleware({
   target: 'http://user-service:5001',
-  changeOrigin: true
+  changeOrigin: true,
+  pathRewrite: { '^/api/users': '' }
 }));
 
 app.use('/api/orders', createProxyMiddleware({
   target: 'http://order-service:5003',
-  changeOrigin: true
+  changeOrigin: true,
+  pathRewrite: { '^/api/orders': '' }
 }));
 
 app.use('/api/carts', createProxyMiddleware({
   target: 'http://cart-service:5006',
-  changeOrigin: true
+  changeOrigin: true,
+  pathRewrite: { '^/api/carts': '' }
 }));
 
 app.use('/api/items', createProxyMiddleware({
   target: 'http://item-service:5002',
-  changeOrigin: true
+  changeOrigin: true,
+  pathRewrite: { '^/api/items': '' }
 }));
 
 app.use('/api/payments', createProxyMiddleware({
   target: 'http://payment-service:5007',
-  changeOrigin: true
+  changeOrigin: true,
+  pathRewrite: { '^/api/payments': '' }
 }));
 
 app.listen(8000, () => {
