@@ -1,6 +1,6 @@
 import express from 'express';
 import cors from 'cors';
-import cartRoutes from '../routes/cart.routes.js';
+import cartRoutes from './routes/cart.routes.js';
 import cookieParser from 'cookie-parser';
 import { globalErrorHandler } from './middlewares/error.middleware.js';
 import connectDB from './config/db.js';
