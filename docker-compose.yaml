@@ -32,10 +32,10 @@ services:
     env_file:
       - ./backend/api-gateway/.env
     ports:
-    - "5000:8000"
+      - "5000:8000"
     restart: always
     networks:
-       - app-network
+      - app-network
 
   #  User Service
   user-service:
@@ -56,7 +56,7 @@ services:
     env_file:
       - ./backend/cart-service/.env
     ports:
-      - "5002:5002"
+      - "5006:5006"
     restart: always
     networks:
       - app-network
@@ -68,7 +68,7 @@ services:
     env_file:
       - ./backend/item-service/.env
     ports:
-      - "5003:5003"
+      - "5002:5002"
     restart: always
     networks:
       - app-network
@@ -80,7 +80,7 @@ services:
     env_file:
       - ./backend/payment-service/.env
     ports:
-      - "5004:5004"
+      - "5007:5007"
     restart: always
     depends_on:
       - kafka
@@ -108,7 +108,7 @@ services:
     env_file:
       - ./backend/order-service/.env
     ports:
-      - "5006:5006"
+      - "5003:5003"
     restart: always
     depends_on:
       - kafka

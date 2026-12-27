@@ -9,6 +9,6 @@ RUN npm install --omit=dev
 
 COPY . .
 
-EXPOSE 5000
+EXPOSE 5007
 
 CMD ["node", "src/server.js"]
